@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shopee Fashion Cloud — Aplikasi Penjualan Pakaian</title>
+  <style>
+    :root {
+      --shopee: #ee4d2d;
+      --shopee-dark: #d73211;
+      --shopee-soft: #fff5f2;
+      --bg: #f5f5f5;
+      --card: #ffffff;
+      --text: #222222;
+      --muted: #757575;
+      --border: #e8e8e8;
+      --success: #00a650;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", Roboto, Arial, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 56px; }
+
+    /* Top Bar */
+    .topbar {
+      background: linear-gradient(180deg, #f53d2d 0%, #ee4d2d 100%);
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    .topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 20px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .brand-badge {
+      background: #fff;
+      color: var(--shopee);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    .search-box {
+      flex: 1;
+      min-width: 210px;
+      display: flex;
+      background: #fff;
+      border-radius: 4px;
+      padding: 3px;
+    }
+    .search-box input {
+      flex: 1;
+      border: none;
+      outline: none;
+      padding: 8px 12px;
+      font-size: 14px;
+      color: var(--text);
+    }
+    .search-box button {
+      background: var(--shopee);
+      color: #fff;
+      border: none;
+      padding: 0 16px;
+      border-radius: 3px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .nav-btn {
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.32);
+      color: #fff;
+      padding: 7px 11px;
+      border-radius: 4px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav-btn:hover { background: rgba(255,255,255,0.26); }
+    .count-pill {
+      background: #fff;
+      color: var(--shopee);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+    }
+
+    /* Main Container */
+    .container { max-width: 1240px; margin: 16px auto 0; padding: 0 16px; }
+
+    .hero {
+      background: linear-gradient(90deg, #ee4d2d 0%, #ff7337 55%, #ffa24c 100%);
+      color: #fff;
+      border-radius: 8px;
+      padding: 18px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .hero h1 { font-size: 20px; margin-bottom: 4px; }
+    .hero p { font-size: 13px; opacity: 0.96; }
+    .session-pill {
+      background: rgba(0,0,0,0.22);
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .section-card {
+      background: var(--card);
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+    .section-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .category-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(115px, 1fr));
+      gap: 10px;
+    }
+    .cat-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      border-radius: 8px;
+      padding: 11px 8px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .cat-btn.active {
+      background: var(--shopee-soft);
+      border-color: var(--shopee);
+      color: var(--shopee);
+    }
+
+    .filter-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      background: #fafafa;
+      padding: 10px 14px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+    .filter-bar select {
+      padding: 6px 10px;
+      border: 1px solid #d4d4d4;
+      border-radius: 4px;
+      background: #fff;
+      font-size: 13px;
+    }
+
+    /* Product Grid */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+      gap: 14px;
+    }
+    .product-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+      cursor: pointer;
+    }
+    .product-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+      border-color: var(--shopee);
+    }
+    .img-wrap {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: #f9f9f9;
+      position: relative;
+      overflow: hidden;
+    }
+    .img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .disc-badge {
+      position: absolute;
+      top: 8px;
+      right: 0;
+      background: #ffd839;
+      color: var(--shopee-dark);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 2px 0 0 2px;
+    }
+    .card-body {
+      padding: 10px 12px 12px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 6px;
+    }
+    .sku-cat { font-size: 11px; color: var(--muted); font-weight: 600; }
+    .prod-name {
+      font-size: 13.5px;
+      line-height: 1.35;
+      font-weight: 500;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      min-height: 36px;
+    }
+    .price-box { display: flex; align-items: baseline; gap: 6px; margin-top: auto; }
+    .price-now { color: var(--shopee); font-size: 16px; font-weight: 800; }
+    .price-old { color: #999; font-size: 11.5px; text-decoration: line-through; }
+    .meta-row { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muted); }
+    .card-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 6px; }
+
+    .btn-sm {
+      padding: 7px 8px;
+      font-size: 12px;
+      font-weight: 700;
+      border-radius: 4px;
+      cursor: pointer;
+      border: 1px solid var(--shopee);
+    }
+    .btn-outline { background: var(--shopee-soft); color: var(--shopee); }
+    .btn-outline:hover { background: #ffe8e2; }
+    .btn-solid { background: var(--shopee); color: #fff; }
+    .btn-solid:hover { background: var(--shopee-dark); }
+    .btn-secondary {
+      padding: 7px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      border-radius: 4px;
+      cursor: pointer;
+      border: 1px solid #ccc;
+      background: #fff;
+      color: var(--text);
+    }
+
+    /* Admin CRUD & Laporan Panel */
+    .tabs-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .tab-btn {
+      padding: 8px 14px;
+      border: 1px solid #d4d4d4;
+      background: #fafafa;
+      border-radius: 5px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--shopee);
+      color: #fff;
+      border-color: var(--shopee);
+    }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
+    th { background: #fafafa; font-weight: 700; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 8px;
+      width: 100%;
+      max-width: 820px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.22);
+    }
+    .modal-header {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      background: #fff;
+      z-index: 2;
+    }
+    .close-btn { background: none; border: none; font-size: 22px; cursor: pointer; color: var(--muted); }
+    .modal-body { padding: 18px; }
+
+    .detail-grid { display: grid; grid-template-columns: 270px 1fr; gap: 20px; }
+    @media (max-width: 640px) { .detail-grid { grid-template-columns: 1fr; } }
+    .detail-img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 6px; border: 1px solid var(--border); }
+
+    .chip-group { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .chip-btn {
+      padding: 7px 13px;
+      border: 1px solid #d0d0d0;
+      background: #fff;
+      border-radius: 4px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip-btn.active { border-color: var(--shopee); background: var(--shopee-soft); color: var(--shopee); }
+
+    .qty-box { display: inline-flex; align-items: center; border: 1px solid #d0d0d0; border-radius: 4px; margin-top: 8px; }
+    .qty-box button { width: 32px; height: 32px; border: none; background: #f5f5f5; font-size: 16px; font-weight: 700; cursor: pointer; }
+    .qty-box span { padding: 0 14px; font-weight: 700; font-size: 14px; }
+
+    .cart-item { display: flex; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border); }
+    .cart-item img { width: 62px; height: 62px; object-fit: cover; border-radius: 4px; border: 1px solid var(--border); }
+    .cart-item-info { flex: 1; }
+
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 8px; }
+    @media (max-width: 600px) { .form-grid { grid-template-columns: 1fr; } }
+    .form-group { display: flex; flex-direction: column; gap: 5px; margin-bottom: 10px; }
+    .form-group label { font-size: 13px; font-weight: 600; }
+    .form-group input, .form-group textarea, .form-group select {
+      padding: 8px 10px;
+      border: 1px solid #d0d0d0;
+      border-radius: 4px;
+      font-size: 13.5px;
+    }
+
+    .pay-box { background: #fafafa; border: 1px solid var(--border); border-radius: 6px; padding: 12px; margin-top: 8px; margin-bottom: 10px; }
+    .summary-box { background: var(--shopee-soft); border: 1px solid #ffd2c7; border-radius: 6px; padding: 12px 14px; margin-top: 10px; }
+    .summary-row { display: flex; justify-content: space-between; margin-bottom: 5px; font-size: 13.5px; }
+    .summary-total { display: flex; justify-content: space-between; font-size: 17px; font-weight: 800; color: var(--shopee); border-top: 1px dashed #f0b6a8; padding-top: 8px; margin-top: 6px; }
+
+    .order-card { border: 1px solid var(--border); border-radius: 6px; padding: 12px; margin-bottom: 12px; background: #fff; }
+    .status-badge { display: inline-block; padding: 3px 8px; border-radius: 4px; font-size: 11.5px; font-weight: 700; background: #e6f7ed; color: var(--success); }
+    .status-pending { background: #fff8e6; color: #b45309; }
+
+    /* Chat Box */
+    .chat-messages {
+      max-height: 290px;
+      overflow-y: auto;
+      background: #fafafa;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .chat-bubble { max-width: 78%; padding: 8px 12px; border-radius: 8px; font-size: 13px; line-height: 1.4; }
+    .chat-user { align-self: flex-end; background: var(--shopee); color: #fff; }
+    .chat-seller { align-self: flex-start; background: #fff; border: 1px solid #ddd; color: var(--text); }
+    .chat-meta { font-size: 10.5px; opacity: 0.75; margin-top: 3px; }
+
+    /* Laporan Cetak / PDF */
+    .report-box { background: #fff; border: 1px solid #dcdcdc; border-radius: 6px; padding: 20px; }
+    .report-header { text-align: center; border-bottom: 2px solid #222; padding-bottom: 12px; margin-bottom: 16px; }
+    .report-sign { margin-top: 32px; display: flex; justify-content: flex-end; }
+    .sign-block { width: 270px; text-align: center; font-size: 13px; line-height: 1.5; }
+    .sign-space { height: 64px; }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #222;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 200;
+      display: none;
+    }
+    .toast.show { display: block; }
+
+    /* Mode Cetak PDF */
+    @media print {
+      body { background: #fff; padding: 0; }
+      .topbar, .hero, .section-card:not(#panelLaporanCetak), .no-print, .modal-backdrop, .toast {
+        display: none !important;
+      }
+      #panelLaporanCetak {
+        display: block !important;
+        box-shadow: none;
+        margin: 0;
+        padding: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" onclick="resetFilter()">
+        <span>🛒 Shopee Fashion</span>
+        <span class="brand-badge">CLOUD MALL</span>
+      </div>
+
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Cari jaket, kaos, kemeja, rok, sweater, batik, celana, dress..." />
+        <button onclick="renderProduk()">Cari</button>
+      </div>
+
+      <div class="nav-actions">
+        <button class="nav-btn" onclick="openChatModal()">💬 Chat Penjual</button>
+        <button class="nav-btn" onclick="openOrdersModal()">
+          <span>📦 Pesanan</span>
+          <span class="count-pill" id="orderCount">0</span>
+        </button>
+        <button class="nav-btn" onclick="openCartModal()">
+          <span>🛒 Keranjang</span>
+          <span class="count-pill" id="cartCount">0</span>
+        </button>
+        <button class="nav-btn" id="authNavBtn" onclick="openAuthModal()">🔐 Login</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <h1>Aplikasi Penjualan Pakaian — Gaya E-Commerce Shopee</h1>
+        <p>Belanja langsung atau via keranjang • Voucher &amp; Ekspedisi • Tunai, COD &amp; Transfer (DANA, BCA, Mandiri, BNI, BRI, GoPay, E-Wallet)</p>
+      </div>
+      <div class="session-pill" id="sessionInfo">Mode Tamu / Pelanggan</div>
+    </section>
+
+    <!-- Panel Khusus Admin CRUD & Laporan PDF (muncul saat login sebagai admin atau dibuka) -->
+    <section class="section-card" id="adminWorkspace" style="display:none;">
+      <div class="section-title">
+        <span>🛠️ Panel Pengelola Toko (CRUD Pakaian &amp; Laporan PDF)</span>
+        <button class="btn-secondary no-print" onclick="logoutUser()">Logout Admin</button>
+      </div>
+
+      <div class="tabs-row no-print">
+        <button class="tab-btn active" id="tabCrudBtn" onclick="switchAdminTab('crud')">Kelola Pakaian (CRUD)</button>
+        <button class="tab-btn" id="tabReportBtn" onclick="switchAdminTab('report')">Laporan Penjualan &amp; Cetak PDF</button>
+      </div>
+
+      <!-- Sub-panel CRUD -->
+      <div id="panelCrud" class="no-print">
+        <form id="crudForm" onsubmit="simpanProdukCrud(event)">
+          <input type="hidden" id="crudEditIndex" value="-1" />
+          <input type="hidden" id="crudOldKategori" value="" />
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Jenis / Kategori Pakaian (Tabel Terpisah) *</label>
+              <select id="crudKategori" required>
+                <option value="Jaket">Jaket</option>
+                <option value="Kaos">Kaos</option>
+                <option value="Kemeja">Kemeja</option>
+                <option value="Rok">Rok</option>
+                <option value="Sweater">Sweater</option>
+                <option value="Batik">Batik</option>
+                <option value="Celana">Celana</option>
+                <option value="Dress">Dress</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Kode SKU Pakaian *</label>
+              <input type="text" id="crudId" required placeholder="Contoh: JKT-005" />
+            </div>
+            <div class="form-group">
+              <label>Nama Pakaian *</label>
+              <input type="text" id="crudNama" required placeholder="Contoh: Jaket Parka Hitam" />
+            </div>
+            <div class="form-group">
+              <label>Harga (Rp) *</label>
+              <input type="number" id="crudHarga" min="1000" required placeholder="Contoh: 250000" />
+            </div>
+            <div class="form-group">
+              <label>Stok *</label>
+              <input type="number" id="crudStok" min="0" required placeholder="Contoh: 20" />
+            </div>
+            <div class="form-group">
+              <label>Nama File Gambar *</label>
+              <input type="text" id="crudGambar" required placeholder="Contoh: jaket_1.jpg" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Deskripsi Singkat</label>
+            <input type="text" id="crudDeskripsi" placeholder="Deskripsi bahan, ukuran, atau keunggulan pakaian" />
+          </div>
+          <div style="display:flex;gap:8px;margin-bottom:16px;">
+            <button type="submit" class="btn-sm btn-solid" id="crudSubmitBtn">+ Tambah Pakaian</button>
+            <button type="button" class="btn-secondary" onclick="resetCrudForm()">Batal / Bersihkan</button>
+          </div>
+        </form>
+
+        <div class="form-group" style="max-width:260px;">
+          <label>Lihat Tabel Jenis Pakaian:</label>
+          <select id="crudFilterKategori" onchange="renderCrudTable()">
+            <option value="Jaket">Tabel Jaket</option>
+            <option value="Kaos">Tabel Kaos</option>
+            <option value="Kemeja">Tabel Kemeja</option>
+            <option value="Rok">Tabel Rok</option>
+            <option value="Sweater">Tabel Sweater</option>
+            <option value="Batik">Tabel Batik</option>
+            <option value="Celana">Tabel Celana</option>
+            <option value="Dress">Tabel Dress</option>
+          </select>
+        </div>
+
+        <div class="table-wrap" id="crudTableWrap"></div>
+      </div>
+
+      <!-- Sub-panel Laporan Cetak PDF -->
+      <div id="panelLaporanCetak" style="display:none;">
+        <div class="form-grid no-print" style="margin-bottom:14px;">
+          <div class="form-group">
+            <label>Nama Toko</label>
+            <input type="text" id="namaTokoInput" value="TOKO PAKAIAN SHOPEE FASHION CLOUD" oninput="renderLaporan()" />
+          </div>
+          <div class="form-group">
+            <label>Nama Manajer Toko (Tampil di Bawah Laporan)</label>
+            <input type="text" id="namaManajerInput" value="Rina Wijaya, S.E." oninput="renderLaporan()" />
+          </div>
+          <div class="form-group">
+            <label>NIP Manajer Toko (Tampil di Bawah Laporan)</label>
+            <input type="text" id="nipManajerInput" value="19880514 201503 2 004" oninput="renderLaporan()" />
+          </div>
+          <div class="form-group" style="justify-content:flex-end;">
+            <label>&nbsp;</label>
+            <button type="button" class="btn-sm btn-solid" style="padding:9px 16px;" onclick="window.print()">
+              🖨️ Cetak / Simpan Laporan PDF
+            </button>
+          </div>
+        </div>
+
+        <div class="report-box" id="reportPreview"></div>
+      </div>
+    </section>
+
+    <!-- Kategori -->
+    <section class="section-card">
+      <div class="section-title">
+        <span>Kategori Pakaian</span>
+        <span style="font-size:12px;text-transform:none;font-weight:500;">Jenis pakaian dikelola per kategori terpisah</span>
+      </div>
+      <div class="category-list" id="categoryList"></div>
+    </section>
+
+    <!-- Katalog -->
+    <section class="section-card">
+      <div class="filter-bar">
+        <div id="catalogHeading" style="font-weight:700;font-size:15px;">Semua Produk (29)</div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <label for="sortSelect" style="font-size:13px;color:var(--muted);">Urutkan:</label>
+          <select id="sortSelect" onchange="renderProduk()">
+            <option value="populer">Terpopuler</option>
+            <option value="murah">Harga Terendah</option>
+            <option value="mahal">Harga Tertinggi</option>
+          </select>
+        </div>
+      </div>
+      <div class="product-grid" id="productGrid"></div>
+    </section>
+  </main>
+
+  <!-- Modal Login / Akun -->
+  <div class="modal-backdrop" id="authModal">
+    <div class="modal" style="max-width:440px;">
+      <div class="modal-header">
+        <h3>🔐 Login Akun Pengguna / Toko</h3>
+        <button class="close-btn" onclick="closeModal('authModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form onsubmit="loginSubmit(event)">
+          <div class="form-group">
+            <label>Username</label>
+            <input type="text" id="loginUser" required placeholder="pelanggan atau admin" />
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="loginPass" required placeholder="123" />
+          </div>
+          <p style="font-size:12px;color:#666;margin-bottom:12px;">
+            Akun demo: Pelanggan (<code>pelanggan</code> / <code>123</code>) atau Admin Toko (<code>admin</code> / <code>123</code>).
+          </p>
+          <button type="submit" class="btn-sm btn-solid" style="width:100%;padding:10px;">Masuk</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Detail Produk -->
+  <div class="modal-backdrop" id="detailModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="detailTitle">Detail Produk</h3>
+        <button class="close-btn" onclick="closeModal('detailModal')">&times;</button>
+      </div>
+      <div class="modal-body" id="detailBody"></div>
+    </div>
+  </div>
+
+  <!-- Modal Keranjang -->
+  <div class="modal-backdrop" id="cartModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>🛒 Keranjang Belanja</h3>
+        <button class="close-btn" onclick="closeModal('cartModal')">&times;</button>
+      </div>
+      <div class="modal-body" id="cartBody"></div>
+    </div>
+  </div>
+
+  <!-- Modal Checkout -->
+  <div class="modal-backdrop" id="checkoutModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>💳 Checkout, Ekspedisi, Voucher &amp; Pembayaran</h3>
+        <button class="close-btn" onclick="closeModal('checkoutModal')">&times;</button>
+      </div>
+      <div class="modal-body" id="checkoutBody"></div>
+    </div>
+  </div>
+
+  <!-- Modal Riwayat Pesanan -->
+  <div class="modal-backdrop" id="ordersModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>📦 Riwayat Pesanan</h3>
+        <button class="close-btn" onclick="closeModal('ordersModal')">&times;</button>
+      </div>
+      <div class="modal-body" id="ordersBody"></div>
+    </div>
+  </div>
+
+  <!-- Modal Chat Penjual -->
+  <div class="modal-backdrop" id="chatModal">
+    <div class="modal" style="max-width:520px;">
+      <div class="modal-header">
+        <h3>💬 Chat Penjual / Toko</h3>
+        <button class="close-btn" onclick="closeModal('chatModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="chat-messages" id="chatMessages"></div>
+        <form onsubmit="kirimPesanChat(event)" style="display:flex;gap:8px;">
+          <input type="text" id="chatInput" required placeholder="Tulis pesan untuk penjual..." style="flex:1;padding:9px 12px;border:1px solid #d0d0d0;border-radius:4px;" />
+          <button type="submit" class="btn-sm btn-solid" style="padding:0 16px;">Kirim</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
